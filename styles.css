@@ -1,0 +1,459 @@
+/* ==========================================================================
+   Fretboard Journal - External Stylesheet
+   Author: Student Web Developer
+   Description: Responsive, Section 508 accessible layout using Flexbox,
+                CSS Grid, floating elements, and semantic styling.
+   ========================================================================== */
+
+/* --- CSS Variables & Base Reset --- */
+:root {
+  --bg-page: #f8f9fa;
+  --bg-surface: #ffffff;
+  --primary-navy: #1b263b;
+  --secondary-slate: #415a77;
+  --accent-amber: #b45309;
+  --accent-amber-hover: #92400e;
+  --text-dark: #1f2937;
+  --text-muted: #4b5563;
+  --border-light: #d1d5db;
+  --focus-ring: #2563eb;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  color: var(--text-dark);
+  background-color: var(--bg-page);
+}
+
+/* --- Section 508 Accessibility: Skip Link & Focus Indicators --- */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--primary-navy);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+  border-radius: 0 0 6px 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* --- Header & Flexbox Navigation --- */
+.site-header {
+  background-color: var(--primary-navy);
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  border-bottom: 4px solid var(--accent-amber);
+}
+
+.header-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-brand {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+}
+
+.site-brand a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.main-nav a {
+  display: inline-block;
+  color: #f3f4f6;
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  background-color: var(--accent-amber);
+  color: #ffffff;
+}
+
+/* --- Main Layout Container & Sections --- */
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.card-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Clearfix helper for floated layouts */
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+h1, h2, h3 {
+  color: var(--primary-navy);
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  border-bottom: 2px solid var(--border-light);
+  padding-bottom: 0.5rem;
+}
+
+/* --- CSS Grid Layouts --- */
+.grid-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.grid-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+/* --- Floating Elements & Figures with Captions --- */
+.figure-float-right {
+  float: right;
+  width: 42%;
+  max-width: 380px;
+  margin: 0 0 1.25rem 1.75rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.figure-standard {
+  margin: 1.5rem 0;
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* --- Simple & Complex Nested Lists --- */
+.simple-checklist {
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.simple-checklist li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
+
+.nested-repertoire-list {
+  list-style-type: upper-roman;
+  padding-left: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+}
+
+.nested-repertoire-list > li {
+  margin-bottom: 1.25rem;
+}
+
+.nested-sublist {
+  list-style-type: disc;
+  font-weight: 400;
+  color: var(--text-dark);
+  margin-top: 0.5rem;
+  padding-left: 1.5rem;
+}
+
+.nested-sublist > li {
+  margin-bottom: 0.45rem;
+}
+
+.nested-detail-list {
+  list-style-type: circle;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  padding-left: 1.5rem;
+}
+
+/* --- Complex Accessible Tables --- */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-surface);
+  font-size: 0.95rem;
+}
+
+.schedule-table caption {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--primary-navy);
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+.schedule-table th,
+.schedule-table td {
+  border: 1px solid var(--border-light);
+  padding: 0.85rem 1rem;
+  text-align: left;
+}
+
+.schedule-table thead th {
+  background-color: var(--primary-navy);
+  color: #ffffff;
+}
+
+.schedule-table tbody th {
+  background-color: #eef2f6;
+  color: var(--primary-navy);
+  font-weight: 600;
+}
+
+.schedule-table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.schedule-table tfoot td {
+  background-color: #fef3c7;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* --- Accessible Forms --- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 650px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label,
+fieldset legend {
+  font-weight: 600;
+  color: var(--primary-navy);
+}
+
+fieldset {
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.4rem;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-dark);
+}
+
+.btn-primary {
+  background-color: var(--accent-amber);
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-amber-hover);
+}
+
+/* --- Accessible CSS Keyframe Animation (Metronome Visualizer) --- */
+.metronome-box {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1.25rem;
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.metronome-track {
+  width: 100%;
+  max-width: 320px;
+  height: 18px;
+  background-color: #e5e7eb;
+  border-radius: 999px;
+  margin: 1rem auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.metronome-beat {
+  width: 36px;
+  height: 18px;
+  background-color: var(--accent-amber);
+  border-radius: 999px;
+  position: absolute;
+  left: 0;
+  animation: pulseBeat 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulseBeat {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 36px);
+  }
+}
+
+/* Respect user motion preferences for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .metronome-beat {
+    animation: none;
+    left: calc(50% - 18px);
+  }
+}
+
+/* --- Multimedia & Transcripts --- */
+video {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  background-color: #000000;
+}
+
+.transcript-box {
+  margin-top: 1rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.transcript-box summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--primary-navy);
+}
+
+/* --- Footer --- */
+.site-footer {
+  background-color: var(--primary-navy);
+  color: #e5e7eb;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: #fcd34d;
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 768px) {
+  .grid-two-col,
+  .grid-three-col {
+    grid-template-columns: 1fr;
+  }
+
+  .figure-float-right {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 1rem 0;
+  }
+}
